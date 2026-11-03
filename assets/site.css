@@ -1,0 +1,12 @@
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#FFFFFF}
+a{color:#A23B62}a:hover{color:#7E2948}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #A23B62;outline-offset:2px}
+img{max-width:100%}
+[hidden]{display:none!important}
+@media (max-width:700px){
+  h1{font-size:34px!important;line-height:1.2!important}
+  h2{font-size:26px!important}
+  section{padding-top:56px!important;padding-bottom:56px!important}
+  header nav{gap:2px 16px!important;font-size:15px!important}
+}

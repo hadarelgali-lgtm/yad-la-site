@@ -1,0 +1,83 @@
+// Risk questionnaire: scored in the browser only. Nothing is saved or sent anywhere.
+const PARTS = [
+  { title: "חלק א׳: אלימות פיזית ואיומים", qs: [
+    "האם בן הזוג שלך איים עלייך בנשק, סכין או חפץ מסוכן אחר?",
+    "האם הוא אי פעם חנק אותך, או ניסה לחנוק אותך, בדרך כלשהי?",
+    "האם הוא איים להרוג אותך, את הילדים או את עצמו?",
+    "האם אי פעם נזקקת לטיפול רפואי (כולל ביקור במיון) עקב פגיעה פיזית ממנו?",
+    "האם האלימות הפיזית מחמירה בתדירותה או בחומרתה?",
+  ] },
+  { title: "חלק ב׳: אלימות פסיכולוגית, רגשית ומעקב", qs: [
+    "האם הוא מונע ממך גישה לכסף, טלפון, תחבורה או טיפול רפואי?",
+    "האם הוא מקנא בצורה קיצונית או מאשים אותך בבגידה?",
+    "האם הוא עוקב אחרייך, מתקשר שוב ושוב או משתמש באמצעים טכנולוגיים כדי לדעת היכן את?",
+    "האם הוא הרס רכוש שהיה חשוב לך (תמונות, חפצים אישיים)?",
+    "האם יש לו היסטוריה של אלימות כלפי אנשים אחרים או חיות מחמד?",
+  ] },
+  { title: "חלק ג׳: מאפיינים נוספים", qs: [
+    "האם הוא משתמש בסמים או אלכוהול באופן קבוע או מופרז?",
+    "האם הוא מאיים שתאבדי את הילדים אם תעזבי אותו?",
+    "האם יש שינוי דרמטי לאחרונה בנסיבות חייו (אובדן עבודה, פרידה מבת זוג קודמת)?",
+  ] },
+];
+const OPTS = [{ label: "כן", pts: 2 }, { label: "לעיתים", pts: 1 }, { label: "לא", pts: 0 }];
+const BASE = "font: inherit; font-weight: 700; font-size: 16px; min-width: 76px; min-height: 44px; padding: 8px 14px; border-radius: 999px; cursor: pointer; ";
+const ON = "background: #23202A; color: #FFFFFF; border: 2px solid #23202A;";
+const OFF = "background: #FFFFFF; color: #23202A; border: 2px solid #D9C3CC;";
+
+const answers = {};
+const root = document.getElementById("quiz");
+const buttons = {};
+let n = 0;
+for (const part of PARTS) {
+  const sec = document.createElement("div");
+  sec.innerHTML = `<h2 style="margin: 0 0 8px; font-family: 'Frank Ruhl Libre', serif; font-size: 30px; color: #23202A"></h2><p style="margin: 0 0 20px; font-size: 15px; color: #625A68">כן – 2 נקודות · לעיתים – נקודה אחת · לא – 0 נקודות</p><div style="display: flex; flex-direction: column; gap: 12px"></div>`;
+  sec.querySelector("h2").textContent = part.title;
+  const list = sec.querySelector("div");
+  for (const text of part.qs) {
+    n += 1;
+    const id = n;
+    const fs = document.createElement("fieldset");
+    fs.style.cssText = "margin: 0; border: 1px solid #F1DDE4; border-radius: 14px; padding: 18px 22px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between";
+    const lg = document.createElement("legend");
+    lg.style.cssText = "position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)";
+    lg.textContent = text;
+    const p = document.createElement("p");
+    p.style.cssText = "margin: 0; flex: 999 1 360px; font-size: 18px; color: #23202A";
+    p.innerHTML = `<span style="color: #A23B62; font-weight: 700">${id}.</span> `;
+    p.append(document.createTextNode(text));
+    const row = document.createElement("div");
+    row.style.cssText = "display: flex; gap: 8px; flex: 1 1 auto";
+    buttons[id] = [];
+    for (const o of OPTS) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = o.label;
+      b.addEventListener("click", () => { answers[id] = o.pts; update(); });
+      buttons[id].push({ b, pts: o.pts });
+      row.append(b);
+    }
+    fs.append(lg, p, row);
+    list.append(fs);
+  }
+  root.append(sec);
+}
+
+function update() {
+  for (const [id, list] of Object.entries(buttons)) {
+    for (const { b, pts } of list) {
+      const sel = answers[id] === pts;
+      b.style.cssText = BASE + (sel ? ON : OFF);
+      b.setAttribute("aria-pressed", sel ? "true" : "false");
+    }
+  }
+  const vals = Object.values(answers);
+  const score = vals.reduce((a, b) => a + b, 0);
+  document.getElementById("score").textContent = score;
+  document.getElementById("answered").textContent = vals.length;
+  document.getElementById("res-low").hidden = !(score <= 6);
+  document.getElementById("res-mid").hidden = !(score >= 7 && score <= 14);
+  document.getElementById("res-high").hidden = !(score >= 15);
+}
+document.getElementById("reset").addEventListener("click", () => { for (const k of Object.keys(answers)) delete answers[k]; update(); });
+update();

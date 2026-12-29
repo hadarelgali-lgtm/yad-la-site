@@ -16,3 +16,21 @@ main:focus{outline:none}
 .doc{max-width:760px;margin:0 auto;font-size:18px}
 .doc h2{margin:40px 0 10px;font-family:'Frank Ruhl Libre',serif;font-size:28px;line-height:1.25;color:#23202A}
 .doc p{margin:0 0 14px}.doc ul{margin:0 0 14px;padding-inline-start:24px}.doc li{margin-bottom:8px}
+[tabindex="-1"]:focus{outline:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.a11y{position:fixed;left:12px;bottom:12px;z-index:9;font:600 16px/1.4 'Assistant',system-ui,sans-serif;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.a11y button,.a11y-panel a{font:inherit;min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid #23202A;background:#FFFFFF;color:#23202A;cursor:pointer;text-align:center;box-sizing:border-box}
+.a11y .a11y-open{background:#23202A;color:#FFFFFF;border-color:#FFFFFF}
+.a11y button[aria-pressed="true"]{background:#23202A;color:#FFFFFF}
+.a11y button[aria-disabled="true"]{color:#625A68;border-color:#8A7F88}
+.a11y-panel{background:#FFFFFF;border:2px solid #23202A;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px;max-height:calc(100vh - 90px);overflow:auto;color:#23202A}
+html.ul a{text-decoration:underline!important}
+html.hc body,html.hc body *{background-color:#000000!important;color:#FFFFFF!important;border-color:#FFFFFF!important}
+html.hc a,html.hc a *,html.hc button{color:#FFE600!important}
+html.hc a[style*="border-radius"],html.hc button{outline:1px solid #FFE600}
+html.hc button[aria-pressed="true"]{background-color:#FFE600!important;color:#000000!important}
+html.hc img[src$=".svg"]{filter:brightness(0) invert(1)}
+html.hc a:focus-visible,html.hc button:focus-visible,html.hc input:focus-visible,html.hc select:focus-visible,html.hc textarea:focus-visible,html.hc .skip:focus{outline:4px solid #FFFFFF!important}
+footer a:focus-visible{outline-color:#F4C9D6}
+section[style*="#23202A"] a:focus-visible,div[style*="background: #23202A"] a:focus-visible,div[style*="background: #23202A"] button:focus-visible{outline-color:#F4C9D6}
+html.hc body img{background-color:transparent!important}

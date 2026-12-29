@@ -19,7 +19,7 @@ const HE = {
 };
 const he = (msg) => (msg ? HE[msg] || (/[֐-׿]/.test(msg) ? msg : "משהו לא תקין בשדה הזה. נסי שוב.") : "");
 
-const INPUT_CSS = "font: inherit; font-weight: 400; padding: 12px 14px; border: 1px solid #B9AEB6; border-radius: 10px; min-height: 48px; box-sizing: border-box; width: 100%; background: #FFFFFF; color: #23202A";
+const INPUT_CSS = "font: inherit; font-weight: 400; padding: 12px 14px; border: 1px solid #8A7F88; border-radius: 10px; min-height: 48px; box-sizing: border-box; width: 100%; background: #FFFFFF; color: #23202A";
 
 function el(tag, attrs = {}, ...kids) {
   const n = document.createElement(tag);
@@ -65,10 +65,11 @@ export function mountWixForm(root) {
     const name = f.target;
     const describedBy = `err-${name}`;
     const onBlur = () => { touched.add(name); store.validate(name); };
+    const need = f.required ? "true" : null;
     const wrap = el("div", { "data-target": name, style: "display: flex; flex-direction: column; gap: 6px" });
 
     if (f.control === "checkbox") {
-      const box = el("input", { type: "checkbox", name, id: `f-${name}`, "aria-describedby": describedBy, style: "width: 20px; height: 20px; margin: 2px 0 0; flex: none; accent-color: #23202A" });
+      const box = el("input", { type: "checkbox", "aria-required": need, name, id: `f-${name}`, "aria-describedby": describedBy, style: "width: 20px; height: 20px; margin: 2px 0 0; flex: none; accent-color: #23202A" });
       box.checked = !!store.getState().values[name];
       box.addEventListener("change", () => { store.setValue(name, box.checked); touched.add(name); store.validate(name); });
       const lab = el("label", { for: `f-${name}`, style: "display: flex; gap: 10px; align-items: flex-start; font-size: 15px; color: #3D3843; cursor: pointer" }, box, labelText(f, form));
@@ -77,14 +78,14 @@ export function mountWixForm(root) {
     }
 
     if (f.control === "radio") {
-      const fs = el("fieldset", { style: "margin: 0; padding: 0; border: none; display: flex; flex-direction: column; gap: 10px", "aria-describedby": describedBy });
+      const fs = el("fieldset", { role: f.required ? "radiogroup" : null, "aria-required": need, style: "margin: 0; padding: 0; border: none; display: flex; flex-direction: column; gap: 10px", "aria-describedby": describedBy });
       fs.append(el("legend", { style: "font-weight: 600; color: #23202A; padding: 0; margin-bottom: 10px" }, labelText(f, form)));
       const row = el("div", { style: "display: flex; flex-wrap: wrap; gap: 10px" });
       f.choices.forEach((c, i) => {
         const r = el("input", { type: "radio", name, value: c.value, id: `f-${name}-${i}`, style: "width: 18px; height: 18px; margin: 0; accent-color: #23202A" });
         r.checked = store.getState().values[name] === c.value;
         r.addEventListener("change", () => { store.setValue(name, c.value); touched.add(name); store.validate(name); });
-        row.append(el("label", { for: `f-${name}-${i}`, style: "display: inline-flex; gap: 10px; align-items: center; border: 1px solid #B9AEB6; border-radius: 999px; padding: 10px 20px; min-height: 48px; box-sizing: border-box; cursor: pointer" }, r, el("span", { text: c.label })));
+        row.append(el("label", { for: `f-${name}-${i}`, style: "display: inline-flex; gap: 10px; align-items: center; border: 1px solid #8A7F88; border-radius: 999px; padding: 10px 20px; min-height: 48px; box-sizing: border-box; cursor: pointer" }, r, el("span", { text: c.label })));
       });
       fs.append(row);
       wrap.append(fs, errorNode(name));
@@ -115,6 +116,7 @@ export function mountWixForm(root) {
     }
     if (f.readOnly) input.disabled = true;
     input.setAttribute("aria-describedby", describedBy);
+    if (need) input.setAttribute("aria-required", "true");
     input.addEventListener("blur", onBlur);
     wrap.append(el("label", { for: `f-${name}`, style: "font-weight: 600; color: #23202A" }, labelText(f, form)), input);
     if (f.description) wrap.append(el("span", { style: "font-size: 14px; color: #625A68", text: f.description }));
@@ -136,6 +138,8 @@ export function mountWixForm(root) {
       e.preventDefault();
       submitted = true;
       await store.submit(e);
+      const bad = root.querySelector('[aria-invalid="true"]');
+      if (bad) bad.focus();
     });
     root.replaceChildren(formEl);
     built = { formEl, button, formErr, targets: fields.map((x) => x.target).join("|") };
@@ -146,12 +150,13 @@ export function mountWixForm(root) {
     if (s.outcome) {
       const msg = s.outcome.message || "";
       if (s.outcome.url) { if (s.outcome.newTab) window.open(s.outcome.url); else window.location.assign(s.outcome.url); return; }
-      const box = el("div", { role: "status", style: "text-align: center; padding: 40px 8px; display: flex; flex-direction: column; align-items: center; gap: 16px" },
+      const box = el("div", { role: "status", tabindex: "-1", style: "text-align: center; padding: 40px 8px; display: flex; flex-direction: column; align-items: center; gap: 16px" },
         el("img", { src: "assets/hands.svg", alt: "", "aria-hidden": "true", style: "height: 48px; width: auto; display: block" }),
         el("h2", { style: "margin: 0; font-family: 'Frank Ruhl Libre', serif; font-size: 32px; color: #23202A", text: thanksTitle }));
       for (const p of msg.split("\n").filter(Boolean)) box.append(el("p", { style: "margin: 0; font-size: 18px", text: p }));
       if (backHref) box.append(el("a", { href: backHref, style: "font-weight: 700", text: backText || "חזרה" }));
       root.replaceChildren(box);
+      box.focus();
       built = null;
       return;
     }

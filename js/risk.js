@@ -23,7 +23,7 @@ const PARTS = [
 const OPTS = [{ label: "כן", pts: 2 }, { label: "לעיתים", pts: 1 }, { label: "לא", pts: 0 }];
 const BASE = "font: inherit; font-weight: 700; font-size: 16px; min-width: 76px; min-height: 44px; padding: 8px 14px; border-radius: 999px; cursor: pointer; ";
 const ON = "background: #23202A; color: #FFFFFF; border: 2px solid #23202A;";
-const OFF = "background: #FFFFFF; color: #23202A; border: 2px solid #D9C3CC;";
+const OFF = "background: #FFFFFF; color: #23202A; border: 2px solid #8A7F88;";
 
 // "Yes" or "sometimes" on weapon threats, strangulation or death threats means danger to life at any score.
 const CRITICAL = [1, 2, 3];
@@ -54,7 +54,7 @@ for (const part of PARTS) {
     p.innerHTML = `<span style="color: #A23B62; font-weight: 700">${id}.</span> `;
     p.append(document.createTextNode(text));
     const row = document.createElement("div");
-    row.style.cssText = "display: flex; gap: 8px; flex: 1 1 auto";
+    row.style.cssText = "display: flex; flex-wrap: wrap; gap: 8px; flex: 1 1 auto";
     buttons[id] = [];
     for (const o of OPTS) {
       const b = document.createElement("button");

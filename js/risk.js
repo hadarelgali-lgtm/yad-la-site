@@ -25,7 +25,14 @@ const BASE = "font: inherit; font-weight: 700; font-size: 16px; min-width: 76px;
 const ON = "background: #23202A; color: #FFFFFF; border: 2px solid #23202A;";
 const OFF = "background: #FFFFFF; color: #23202A; border: 2px solid #D9C3CC;";
 
+// "Yes" or "sometimes" on weapon threats, strangulation or death threats means danger to life at any score.
+const CRITICAL = [1, 2, 3];
+const HIGH_SCORE = 15;
+
+const $ = (id) => document.getElementById(id);
 const answers = {};
+let wasDone = false;
+let wasDanger = false;
 const root = document.getElementById("quiz");
 const buttons = {};
 let n = 0;
@@ -73,11 +80,34 @@ function update() {
   }
   const vals = Object.values(answers);
   const score = vals.reduce((a, b) => a + b, 0);
-  document.getElementById("score").textContent = score;
-  document.getElementById("answered").textContent = vals.length;
-  document.getElementById("res-low").hidden = !(score <= 6);
-  document.getElementById("res-mid").hidden = !(score >= 7 && score <= 14);
-  document.getElementById("res-high").hidden = !(score >= 15);
+  const done = vals.length === n;
+  const danger = done && (score >= HIGH_SCORE || CRITICAL.some((id) => answers[id] > 0));
+  const left = Object.keys(buttons).filter((id) => !(id in answers));
+  $("answered").textContent = vals.length;
+  $("missing").textContent = vals.length && left.length && left.length <= 5 ? ` נשארו השאלות: ${left.join(", ")}.` : "";
+  $("score").textContent = score;
+  $("counts").textContent = OPTS.map((o) => `${o.label}: ${vals.filter((v) => v === o.pts).length}`).join(" · ");
+  $("pending").hidden = done;
+  $("summary").hidden = !done;
+  $("res-low").hidden = !done || danger || score > 6;
+  $("res-mid").hidden = !done || danger || score <= 6;
+  $("res-high").hidden = !danger;
+  if (danger && !wasDanger) showEmergency(true);
+  else if (done && !wasDone) toSummary();
+  wasDone = done;
+  wasDanger = danger;
 }
-document.getElementById("reset").addEventListener("click", () => { for (const k of Object.keys(answers)) delete answers[k]; update(); });
+function toSummary() {
+  $("summary-title").focus({ preventScroll: true });
+  $("summary").scrollIntoView({ block: "center" });
+}
+function showEmergency(on) {
+  $("quiz-view").hidden = on;
+  $("emergency-view").hidden = !on;
+  if (on) { window.scrollTo(0, 0); $("emergency-title").focus({ preventScroll: true }); }
+  else toSummary();
+}
+$("open-emergency").addEventListener("click", () => showEmergency(true));
+$("back-to-quiz").addEventListener("click", () => showEmergency(false));
+$("reset").addEventListener("click", () => { for (const k of Object.keys(answers)) delete answers[k]; update(); window.scrollTo(0, 0); });
 update();

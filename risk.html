@@ -40,11 +40,12 @@
 </div>
 </header>
 
+<div id="quiz-view">
 <section style="padding: 80px 16px 64px; background: #FCEEF2">
 <div style="max-width: 900px; margin: 0 auto">
 <p style="margin: 0 0 12px; font-weight: 700; color: #A23B62">שאלון הערכת מסוכנות</p>
 <h1 style="margin: 0 0 24px; font-family: 'Frank Ruhl Libre', serif; font-size: 48px; line-height: 1.15; color: #23202A">שאלון ראשוני להערכת מסוכנות לאישה במעגל האלימות</h1>
-<p style="margin: 0 0 16px; font-size: 19px">שאלון זה נועד לסייע לך לזהות את רמת הסיכון הנוכחית. סמני את התשובות המתאימות ביותר למצבך.</p>
+<p style="margin: 0 0 16px; font-size: 19px">שאלון זה נועד לסייע לך לזהות את רמת הסיכון הנוכחית. סמני את התשובות המתאימות ביותר למצבך. הסיכום יופיע אחרי שתעני על כל 13 השאלות.</p>
 <p style="margin: 0; font-size: 16px; color: #625A68">התשובות שלך לא נשמרות ולא נשלחות לשום מקום.</p>
 </div>
 </section>
@@ -68,13 +69,15 @@
 <section style="padding: 32px 16px 96px">
 <div style="max-width: 900px; margin: 0 auto">
 <div style="background: #23202A; color: #ECE6EA; border-radius: 16px; padding: 32px">
-<div style="display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: baseline; justify-content: space-between; margin-bottom: 8px">
-<h2 style="margin: 0; font-size: 26px; color: #FFFFFF">הניקוד שלך: <span id="score">0</span> נקודות</h2>
-<span style="color: #BDB3BB">ענית על <span id="answered">0</span> מתוך 13 שאלות</span>
+<div id="pending" aria-live="polite">
+<h2 style="margin: 0 0 8px; font-size: 26px; color: #FFFFFF">ענית על <span id="answered">0</span> מתוך 13 שאלות</h2>
+<p style="margin: 0; color: #BDB3BB">הסיכום יופיע כאן אחרי שתעני על כל השאלות.<span id="missing"></span></p>
 </div>
-<p style="margin: 0 0 24px; color: #BDB3BB; font-size: 15px">0–6: סיכון נמוך · 7–14: סיכון בינוני · 15 ומעלה: סיכון גבוה/מיידי</p>
+<div id="summary" hidden>
+<h2 id="summary-title" tabindex="-1" style="margin: 0 0 8px; font-size: 26px; color: #FFFFFF; outline: none">סיכום התשובות שלך: <span id="score">0</span> נקודות</h2>
+<p id="counts" style="margin: 0 0 24px; color: #BDB3BB"></p>
 
-<div id="res-low">
+<div id="res-low" hidden>
 <div style="background: #FFFFFF; color: #3D3843; border-radius: 12px; padding: 24px">
 <h3 style="margin: 0 0 10px; font-size: 22px; color: #23202A">0–6 נקודות: סיכון נמוך</h3>
 <p style="margin: 0 0 12px"><strong style="color: #23202A">הערכה:</strong> ייתכן שאת חווה אלימות רגשית או מילולית, או שהאלימות הפיזית אינה תדירה או קשה. עדיין, כל צורה של אלימות היא בלתי קבילה.</p>
@@ -92,11 +95,10 @@
 </div>
 <div id="res-high" hidden>
 <div style="background: #FFFFFF; color: #3D3843; border: 3px solid #C2185B; border-radius: 12px; padding: 24px">
-<h3 style="margin: 0 0 10px; font-size: 22px; color: #9B1048">15 נקודות ומעלה: סיכון גבוה/מיידי</h3>
-<p style="margin: 0 0 12px"><strong style="color: #23202A">הערכה:</strong> את נמצאת במצב של סכנת חיים מיידית. חומרת האלימות עלולה להוביל לפגיעה קשה או למוות.</p>
-<p style="margin: 0 0 8px"><strong style="color: #23202A">עזיבה מיידית ומאורגנת:</strong> אם את חשה סכנה מיידית, עזבי את הבית מיד – גם ללא תיאום מראש, ופני למקום בטוח.</p>
-<p style="margin: 0 0 16px"><strong style="color: #23202A">פני למשטרה או למקלט:</strong> צרי קשר עם המשטרה (100) או עם קו הסיוע הארצי של משרד הרווחה (118) כדי לקבל הפנייה מיידית למקלט לנשים נפגעות אלימות.</p>
-<p style="margin: 0; font-weight: 700; font-size: 20px; color: #23202A">אל תישארי לבד.</p>
+<h3 style="margin: 0 0 10px; font-size: 22px; color: #9B1048">סיכון גבוה/מיידי</h3>
+<p style="margin: 0 0 16px">התשובות שלך מצביעות על סכנת חיים ממשית. אל תישארי לבד עם זה.</p>
+<button type="button" id="open-emergency" style="background: #9B1048; color: #FFFFFF; border: none; font: inherit; font-weight: 700; padding: 12px 26px; border-radius: 999px; min-height: 48px; cursor: pointer">למספרי החירום</button>
+</div>
 </div>
 </div>
 
@@ -105,6 +107,43 @@
 <a href="safe-exit.html" style="color: #FFFFFF; text-decoration: none; font-weight: 700; padding: 12px 26px; border-radius: 999px; border: 1px solid #6B6372; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">למדריך היציאה הבטוחה</a>
 <button type="button" id="reset" style="background: transparent; color: #BDB3BB; border: none; font: inherit; font-weight: 600; padding: 12px 8px; min-height: 48px; cursor: pointer; text-decoration: underline">ניקוי התשובות</button>
 </div>
+</div>
+</div>
+</section>
+
+</div>
+
+<section id="emergency-view" hidden style="padding: 48px 16px 80px; background: #FCEEF2">
+<div style="max-width: 720px; margin: 0 auto">
+<h1 id="emergency-title" tabindex="-1" style="margin: 0 0 16px; font-family: 'Frank Ruhl Libre', serif; font-size: 42px; line-height: 1.15; color: #9B1048; outline: none">התשובות שלך מצביעות על סכנת חיים. התקשרי עכשיו.</h1>
+<p style="margin: 0 0 24px; font-size: 19px">אם את חשה סכנה מיידית, עזבי את הבית מיד, גם ללא תיאום מראש, ופני למקום בטוח. לחיצה על מספר מהטלפון מחייגת.</p>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<a href="tel:100" style="background: #9B1048; color: #FFFFFF; border: 2px solid #9B1048; text-decoration: none; border-radius: 16px; padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: center; justify-content: space-between">
+<span><strong style="display: block; font-size: 22px">משטרה</strong><span style="color: #FFFFFF; font-size: 16px">סכנה מיידית לך או לילדים</span></span>
+<span dir="ltr" style="font-size: 34px; font-weight: 700">100</span>
+</a>
+<a href="tel:101" style="background: #FFFFFF; color: #23202A; border: 2px solid #9B1048; text-decoration: none; border-radius: 16px; padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: center; justify-content: space-between">
+<span><strong style="display: block; font-size: 22px">מד"א</strong><span style="color: #625A68; font-size: 16px">פציעה, חניקה או צורך בטיפול רפואי</span></span>
+<span dir="ltr" style="font-size: 34px; font-weight: 700">101</span>
+</a>
+<a href="tel:118" style="background: #FFFFFF; color: #23202A; border: 2px solid #9B1048; text-decoration: none; border-radius: 16px; padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: center; justify-content: space-between">
+<span><strong style="display: block; font-size: 22px">משרד הרווחה</strong><span style="color: #625A68; font-size: 16px">קו חירום לאלימות במשפחה, 24 שעות ביממה, כולל הפניה למקלט</span></span>
+<span dir="ltr" style="font-size: 34px; font-weight: 700">118</span>
+</a>
+<a href="sms:0502270118" style="background: #FFFFFF; color: #23202A; border: 2px solid #9B1048; text-decoration: none; border-radius: 16px; padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: center; justify-content: space-between">
+<span><strong style="display: block; font-size: 22px">אי אפשר לדבר? הודעה שקטה</strong><span style="color: #625A68; font-size: 16px">הודעת טקסט למוקד משרד הרווחה</span></span>
+<span dir="ltr" style="font-size: 34px; font-weight: 700">050-2270118</span>
+</a>
+<a href="tel:*9201" style="background: #FFFFFF; color: #23202A; border: 2px solid #9B1048; text-decoration: none; border-radius: 16px; padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: center; justify-content: space-between">
+<span><strong style="display: block; font-size: 22px">נעמת</strong><span style="color: #625A68; font-size: 16px">ייעוץ וסיוע לנשים, א׳–ה׳ בשעות היום בלבד. בחירום: 100</span></span>
+<span dir="ltr" style="font-size: 34px; font-weight: 700">*9201</span>
+</a>
+</div>
+<p style="margin: 24px 0 0; font-size: 16px; color: #625A68">שיחות והודעות נשמרות בהיסטוריית הטלפון. אם מישהו בודק את הטלפון שלך, עדיף להתקשר ממכשיר אחר.</p>
+<p style="margin: 20px 0; font-weight: 700; font-size: 22px; color: #23202A">אל תישארי לבד.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="safe-exit.html" style="background: #23202A; color: #FFFFFF; text-decoration: none; font-weight: 700; padding: 12px 26px; border-radius: 999px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">למדריך היציאה הבטוחה</a>
+<button type="button" id="back-to-quiz" style="background: transparent; color: #23202A; border: none; font: inherit; font-weight: 600; padding: 12px 8px; min-height: 48px; cursor: pointer; text-decoration: underline">חזרה לסיכום התשובות</button>
 </div>
 </div>
 </section>

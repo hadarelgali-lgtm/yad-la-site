@@ -10,3 +10,9 @@ img{max-width:100%}
   section{padding-top:56px!important;padding-bottom:56px!important}
   header nav{gap:2px 16px!important;font-size:15px!important}
 }
+main:focus{outline:none}
+.skip{position:absolute;right:16px;top:-80px;z-index:10;background:#FFFFFF;color:#23202A;font:700 17px 'Assistant',system-ui,sans-serif;padding:12px 24px;border-radius:0 0 12px 12px}
+.skip:focus{top:0}
+.doc{max-width:760px;margin:0 auto;font-size:18px}
+.doc h2{margin:40px 0 10px;font-family:'Frank Ruhl Libre',serif;font-size:28px;line-height:1.25;color:#23202A}
+.doc p{margin:0 0 14px}.doc ul{margin:0 0 14px;padding-inline-start:24px}.doc li{margin-bottom:8px}

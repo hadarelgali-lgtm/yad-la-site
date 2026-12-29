@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
+<a class="skip" href="#main">דילוג לתוכן</a>
 <div dir="rtl" style="font-family: 'Assistant', system-ui, sans-serif; color: #3D3843; background: #FFFFFF; font-size: 17px; line-height: 1.6">
 
 <div style="background: #23202A; color: #FFFFFF; padding: 10px 16px">
@@ -40,6 +41,8 @@
 </div>
 </header>
 
+<main id="main" tabindex="-1">
+
 <section style="padding: 80px 16px 96px; background: #FCEEF2">
 <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start">
 <div style="flex: 1 1 340px; min-width: 0">
@@ -55,9 +58,12 @@
 
 <div style="flex: 999 1 480px; min-width: 0; background: #FFFFFF; border-radius: 16px; padding: 32px">
 <div data-form-id="9fff4bd1-45e1-40cd-8c88-69efec4f1f15" data-thanks-title="תודה, הפרטים התקבלו" data-back-href="course.html" data-back-text="חזרה לעמוד ההכשרה" data-note="שדה חובה. הפרטים נשמרים אצל יד-לה בלבד ולא מועברים לאף גורם אחר."></div>
+<p style="margin: 20px 0 0; font-size: 14px; color: #625A68">אין חובה חוקית למסור את הפרטים, אבל בלי שדות החובה לא נוכל לחזור אלייך. הפרטים משמשים לטיפול בפנייה ונשמרים במערכת הטפסים של Wix. אפשר לבקש לעיין בהם, לתקן או למחוק אותם. <a href="privacy.html">מדיניות הפרטיות</a></p>
 </div>
 </div>
 </section>
+
+</main>
 
 <footer style="padding: 48px 16px 32px; background: #23202A; color: #BDB3BB; font-size: 15px">
 <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 24px 40px; align-items: center; justify-content: space-between">
@@ -67,7 +73,7 @@
 </div>
 <div style="display: flex; flex-direction: column; gap: 6px">
 <span>© יד לה 2026 · yad-la.org</span>
-<span>[מדיניות פרטיות] · [הצהרת נגישות]</span>
+<nav aria-label="מידע משפטי"><a href="privacy.html" style="color: #F4C9D6">מדיניות פרטיות</a> · <a href="accessibility.html" style="color: #F4C9D6">הצהרת נגישות</a></nav>
 </div>
 </div>
 </footer>
